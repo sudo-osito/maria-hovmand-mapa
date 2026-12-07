@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>María · Manipuladores · El sistema completo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#056CF2;--blue-2:#0458C8;--blue-soft:#EAF2FF;--blue-mid:#8DB8F7;
+  --ink:#121721;--ink-2:#3B4452;--muted:#6B7685;--line:#E3E8EF;--line-2:#EEF2F6;--bg:#F7F9FC;
+  --ok:#167A43;--ok-soft:#E5F5EC;--warn:#A35A00;--warn-soft:#FFF1DD;--yellow:#F5C400;--yellow-soft:#FFF8DB;
+  --off:#6B7685;--off-soft:#EEF1F5;--red:#B42318;--red-soft:#FDECEA;
+  --display:"Poppins","Inter",system-ui,sans-serif;--body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-top:18px;padding-bottom:18px}
+header img{height:30px}
+header .tag{margin-left:auto;font-size:13px;color:var(--muted)}
+.hero{padding:44px 0 26px}
+.hero h1{font-family:var(--display);font-size:34px;line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--ink-2);max-width:760px;font-size:16px}
+.leyenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:13px;color:var(--ink-2)}
+.leyenda span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+.d-maria{background:var(--blue)} .d-auto{background:var(--off)} .d-persona{background:var(--yellow)} .d-meta{background:#1877F2;border-radius:50%} .d-pend{background:var(--warn)}
+
+.rol{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px;margin:8px 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{font-family:var(--display);font-size:15px;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px}.card li{margin:3px 0}
+.rol .principal{border-color:var(--blue-mid);background:linear-gradient(180deg,#fff, var(--blue-soft))}
+.rol .principal h3{color:var(--blue-2)}
+.no li{color:var(--ink-2)}
+
+section.acto{padding:34px 0 6px}
+.acto-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+.num{font-family:var(--display);font-weight:700;color:#fff;background:var(--ink);border-radius:8px;padding:2px 10px;font-size:14px}
+.acto-head h2{font-family:var(--display);font-size:22px;margin:0}
+.acto-head p{margin:0;color:var(--muted);font-size:14px}
+
+/* flujo horizontal */
+.flujo{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.paso{flex:1 1 0;min-width:170px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.paso .tipo{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.paso b{display:block;font-family:var(--display);font-size:15px;margin-bottom:4px}
+.paso p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.paso.maria{border-left:4px solid var(--blue)} .paso.auto{border-left:4px solid var(--off)} .paso.persona{border-left:4px solid var(--yellow)} .paso.meta{border-left:4px solid #1877F2}
+.flecha{flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:var(--blue-mid);font-size:22px}
+code{font-family:ui-monospace,monospace;font-size:12px;background:var(--line-2);border-radius:5px;padding:1px 5px;color:var(--ink-2)}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.rama-titulo{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+
+/* guion */
+.guion{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:p}
+.g{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.g .n{font-family:var(--display);font-weight:700;color:var(--blue);font-size:13px}
+.g b{display:block;font-family:var(--display);font-size:15px;margin:2px 0 8px}
+.dice{background:var(--blue-soft);border-radius:10px;padding:9px 11px;font-size:13.5px;color:var(--ink);margin-bottom:8px}
+.dice::before{content:"María: ";font-weight:600;color:var(--blue-2)}
+.espera{background:var(--off-soft);border-radius:10px;padding:7px 11px;font-size:12.5px;color:var(--ink-2)}
+.g .regla{font-size:12.5px;color:var(--muted);margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink-2)}
+.chip strong{color:var(--ink)}
+
+/* resultados */
+.resultados{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.res{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.res .t{display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:600;font-size:15px}
+.badge{font-size:11px;font-weight:600;border-radius:999px;padding:2px 9px;font-family:var(--body)}
+.b-ok{background:var(--ok-soft);color:var(--ok)} .b-blue{background:var(--blue-soft);color:var(--blue-2)} .b-off{background:var(--off-soft);color:var(--off)} .b-warn{background:var(--warn-soft);color:var(--warn)} .b-red{background:var(--red-soft);color:var(--red)} .b-yel{background:var(--yellow-soft);color:#7A5B00}
+.res ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-2)} .res li{margin:3px 0}
+.wa{background:#E7F8EE;border:1px solid #CDEFD9;border-radius:10px 10px 10px 2px;padding:8px 11px;font-size:13px;color:#11331F}
+.res.ganada{border:1.5px solid #9AD5B2;background:linear-gradient(180deg,#fff,var(--ok-soft))}
+
+.flujos3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fl h4{font-family:var(--display);margin:0 0 2px;font-size:16px}
+.fl .sub{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.fl dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:13.5px}
+.fl dt{color:var(--muted)} .fl dd{margin:0;color:var(--ink-2)}
+
+.ficha{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.f{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px}
+.f b{display:block;font-family:var(--display);font-size:14px;margin-bottom:3px}
+.f span{color:var(--muted);font-size:12.5px}
+.f.clave{border-color:var(--blue-mid);background:var(--blue-soft)}
+
+.tras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tras .card{padding:14px 16px}
+.tras h4{font-family:var(--display);font-size:14px;margin:0 0 6px}
+.tras p{margin:0;font-size:13px;color:var(--ink-2)}
+
+.pend{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pend .card{border-left:4px solid var(--warn)}
+.pend .card.decidir{border-left-color:var(--yellow)}
+.pend h4{font-family:var(--display);font-size:14.5px;margin:0 0 4px}
+.pend p{margin:0;font-size:13.5px;color:var(--ink-2)}
+footer{padding:40px 0 50px;color:var(--muted);font-size:12.5px}
+@media (max-width:980px){.rol,.dos,.resultados,.flujos3,.pend{grid-template-columns:1fr}.guion{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:repeat(3,1fr)}.tras{grid-template-columns:1fr 1fr}.flecha{transform:rotate(90deg);flex-basis:100%;height:26px}.paso{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="logo.svg" alt="Neisstech"><div class="tag">Uso interno · Campaña Manipuladores · Dic 2026</div></div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>María · Manipuladores: la película completa</h1>
+    <p>Qué pasa con cada persona que deja sus datos en la campaña de manipuladores, desde el anuncio hasta la reunión con un ejecutivo. Versión 10 del 7 de diciembre de 2026, después del feedback de Bastián: María pasa a ser la intermediaria que agenda.</p>
+    <div class="leyenda">
+      <span><i class="dot d-meta"></i>Meta / landing</span>
+      <span><i class="dot d-maria"></i>Lo que hace María</span>
+      <span><i class="dot d-auto"></i>Automático (Nexor, funciones)</span>
+      <span><i class="dot d-persona"></i>Persona del equipo</span>
+      <span><i class="dot d-pend"></i>Pendiente o por confirmar</span>
+    </div>
+  </div>
+
+  <div class="rol">
+    <div class="card principal">
+      <h3>El trabajo de María, en orden de importancia</h3>
+      <ul>
+        <li><b>1. Agendar la reunión.</b> Cortita, unos 15 minutos por Google Meet, con uno de nuestros ejecutivos, para ver el caso más a fondo y llegar a un acuerdo.</li>
+        <li><b>2. Completar la ficha</b> con lo que falta.</li>
+        <li><b>3. Corregir lo que está mal:</b> si el correo es gmail, hotmail u otro personal, pide el de la empresa.</li>
+      </ul>
+    </div>
+    <div class="card no">
+      <h3>Lo que María ya no hace</h3>
+      <ul>
+        <li>Preguntas técnicas (pesos, medidas, frecuencia)</li>
+        <li>Diagnóstico (cómo lo hacen hoy, turnos, qué les ha costado)</li>
+        <li>Recomendar o describir un equipo</li>
+        <li>Vender otros productos (solo los anota)</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Cómo habla</h3>
+      <ul>
+        <li>Vendedora chilena, directa, sin ser melosa</li>
+        <li>Una pregunta por turno y espera</li>
+        <li>"Ya", "mira", "perfecto", "altiro"</li>
+        <li>Si le preguntan si es IA, nunca lo niega</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="acto">
+    <div class="acto-head"><span class="num">1</span><h2>De dónde llega cada persona</h2><p>Del anuncio a Nexor</p></div>
+    <div class="flujo">
+      <div class="paso meta"><div class="tipo"><i class="dot d-meta"></i>Meta Ads</div><b>Ve un anuncio</b><p>Campaña "Manipuladores de bobina · Leads · Dic 2026". Creativos: ley del saco, un accidente sale más caro, cómo funciona.</p></div>
+      <div class="flecha">→</div>
+      <div class="paso meta"><div class="tipo"><i class="dot d-meta"></i>Landing</div><b>soluciones.neisstech.com/hovmand</b><p>Formulario: nombre, empresa, cargo, teléfono y correo.</p></div>
+    </div>
+    <div class="dos">
+      <div>
+        <p class="rama-titulo">A · Envía el formulario</p>
+        <div class="flujo">
+          <div class="paso auto"><div class="tipo"><i class="dot d-auto"></i>Nexor</div><b>Entra a la María general</b><p>La landing lo manda con <code>servicio = hovmand</code>.</p></div>
+          <div class="flecha">→</div>
+          <div class="paso auto"><div class="tipo"><i class="dot d-auto"></i>Función de contexto</div><b>Lo pasa a María Manipuladores · Prospección</b><p>Le carga a María la ficha de la campaña y los datos del cliente: empresa, cargo, correo (marcado si es personal) y comuna, o "FALTA".</p></div>
+        </div>
+      </div>
+      <div>
+        <p class="rama-titulo">B · Lo deja a medias (dejó teléfono o correo)</p>
+        <div class="flujo">
+          <div class="paso auto"><div class="tipo"><i class="dot d-auto"></i>CRM Neisstech</div><b>Lista de abandonos</b><p>Se guarda lo que alcanzó a escribir.</p></div>
+          <div class="flecha">→</div>
+          <div class="paso auto"><div class="tipo"><i class="dot d-auto"></i>Nexor</div><b>María Manipuladores · Abandonos</b><p>Entra con lo capturado y la lista de datos que faltan.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="acto">
+    <div class="acto-head"><span class="num">2</span><h2>La llamada</h2><p>Prospección llama altiro, lunes a viernes de 9:00 a 19:00</p></div>
+    <div class="guion">
+      <div class="g"><span class="n">PASO 1</span><b>Confirmar con quién habla</b><div class="espera">Espera hasta 3 s a que contesten</div><div class="dice" style="margin-top:8px">Hola, ¿hablo con Max?</div><div class="regla">Si no es él: pregunta a qué hora lo encuentra y se despide.</div></div>
+      <div class="g"><span class="n">PASO 2</span><b>Presentarse y el motivo</b><div class="dice">Mira, te habla María, de Neisstech. Te llamaba porque nos dejaste tus datos en una publicación de manipuladores de bobinas.</div><div class="espera">Se calla y espera la respuesta</div></div>
+      <div class="g"><span class="n">PASO 3</span><b>La reunión</b><div class="dice">Ya, perfecto. Mira, en ese caso lo que hacemos es una reunión cortita con uno de nuestros ejecutivos, para ver lo que necesitas más a fondo y llegar a un acuerdo. ¿Tienes disponible el miércoles a las diez o el jueves a las once?</div><div class="regla">Si no puede, otra fecha altiro, hasta que quede una.</div></div>
+      <div class="g"><span class="n">PASO 4</span><b>Completar la ficha</b><div class="dice">Para mandarte la invitación, ¿me das tu correo de la empresa?</div><div class="dice">¿Y la planta en qué comuna está?</div><div class="regla">Solo lo que falta. Máximo 3 preguntas.</div></div>
+      <div class="g"><span class="n">PASO 5</span><b>Confirmar y cerrar</b><div class="dice">Listo, quedó para el jueves 10 a las once. Te va a atender Bastián y te llega la invitación al correo.</div><div class="regla">Solo si el calendario confirmó la reunión.</div></div>
+    </div>
+    <div class="chips">
+      <span class="chip"><strong>¿Qué venden?</strong> Una frase y vuelve a la reunión</span>
+      <span class="chip"><strong>¿Cuánto cuesta?</strong> "Depende del equipo, lo ve el ejecutivo"</span>
+      <span class="chip"><strong>Mándame info</strong> Página por WhatsApp y vuelve a la reunión</span>
+      <span class="chip"><strong>¿Eres robot?</strong> Dice que es la asistente virtual y ofrece un ejecutivo</span>
+      <span class="chip"><strong>Ahora no puedo</strong> "¿A qué hora te llamo?"</span>
+      <span class="chip"><strong>Voz</strong> Responde sin apuro, habla un poco más lento</span>
+    </div>
+  </section>
+
+  <section class="acto">
+    <div class="acto-head"><span class="num">3</span><h2>Qué pasa después, según cómo terminó</h2><p>Cada salida tiene su camino automático</p></div>
+    <div class="resultados">
+      <div class="res ganada">
+        <div class="t">Agendó la reunión <span class="badge b-ok">objetivo</span></div>
+        <ol>
+          <li>Queda en el calendario (Google Meet).</li>
+          <li>Estado "Reunión agendada" y, 5 minutos después, pasa a Pre-reunión (recordatorios).</li>
+          <li>Aviso por Telegram y registro en Zoho.</li>
+          <li>Reunión con el ejecutivo (Bastián).</li>
+        </ol>
+      </div>
+      <div class="res">
+        <div class="t">No contestó <span class="badge b-blue">reintenta</span></div>
+        <div class="wa">Hola Max, soy María de Neisstech. Te llamé por los manipuladores que consultaste y no alcanzamos a hablar. ¿Te acomoda que te llame más tarde o prefieres que conversemos por aquí?</div>
+        <ol><li>Sigue la cadencia hasta 5 días hábiles: en cada bloque, 1 llamada, 1 WhatsApp y 1 correo.</li></ol>
+      </div>
+      <div class="res">
+        <div class="t">Conversó, pero no agendó <span class="badge b-blue">retoma</span></div>
+        <div class="wa">Hola Max, te dejo mi WhatsApp por lo que conversamos. Si me mandas una foto de la carga y de dónde la mueven, Bastián llega con una propuesta concreta para tu operación.</div>
+        <ol><li>A las 24 h sin respuesta, María retoma con algo nuevo.</li><li>A los 7 días sin avance pasa a "Sin respuesta".</li></ol>
+      </div>
+      <div class="res">
+        <div class="t">"Llámame más tarde" <span class="badge b-blue">programada</span></div>
+        <ol><li>Guarda el día y la hora, y la llama a esa hora.</li><li>Queda abierta hasta 10 días.</li></ol>
+      </div>
+      <div class="res">
+        <div class="t">Pide hablar con una persona <span class="badge b-yel">equipo</span></div>
+        <ol><li>Estado "Necesita a Bastián", con el motivo.</li><li>Aviso por Telegram para que un ejecutivo lo llame hoy.</li></ol>
+      </div>
+      <div class="res">
+        <div class="t">No le interesa / no contactar <span class="badge b-off">se detiene</span></div>
+        <ol><li>"No interesado": solo 2 mensajes suaves por WhatsApp, uno cada 7 días, sin llamadas.</li><li>"No contactar": no se le escribe nunca más.</li></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="acto">
+    <div class="acto-head"><span class="num">4</span><h2>Los tres flujos de María Manipuladores</h2><p>Mismo guion; cambian el motivo y los canales</p></div>
+    <div class="flujos3">
+      <div class="card fl"><h4>Prospección</h4><div class="sub">Envió el formulario · <code>40865267</code></div>
+        <dl><dt>Contacto</dt><dd>Llamada inmediata</dd><dt>Canales</dt><dd>Llamada, WhatsApp y correo</dd><dt>Duración</dt><dd>Hasta 5 días hábiles</dd><dt>Motivo</dt><dd>"Nos dejaste tus datos en una publicación de manipuladores de bobinas"</dd></dl></div>
+      <div class="card fl"><h4>Abandonos</h4><div class="sub">Dejó el formulario a medias · <code>9fead8f2</code></div>
+        <dl><dt>Contacto</dt><dd>WhatsApp primero</dd><dt>Canales</dt><dd>WhatsApp y correo (hoy no llama)</dd><dt>Duración</dt><dd>Hasta 5 días hábiles</dd><dt>Motivo</dt><dd>"Estuviste viendo nuestra publicación de manipuladores". Nunca dice que dejó el formulario a medias.</dd></dl></div>
+      <div class="card fl"><h4>Remarketing</h4><div class="sub">Pidió info y no avanzó · <code>f1f364e1</code></div>
+        <dl><dt>Contacto</dt><dd>WhatsApp</dd><dt>Canales</dt><dd>WhatsApp y correo (hoy no llama)</dd><dt>Duración</dt><dd>Hasta 3 días hábiles</dd><dt>Motivo</dt><dd>"Conversamos hace unos días por los manipuladores". Cada intento es distinto y apunta a la reunión.</dd></dl></div>
+    </div>
+  </section>
+
+  <section class="acto">
+    <div class="acto-head"><span class="num">5</span><h2>La ficha que María deja completa</h2><p>Solo pregunta lo que falta, después de agendar</p></div>
+    <div class="ficha">
+      <div class="f"><b>Nombre</b><span>Del formulario</span></div>
+      <div class="f"><b>Empresa</b><span>Del formulario; la pregunta si falta</span></div>
+      <div class="f"><b>Cargo</b><span>Lo confirma o lo pregunta si falta</span></div>
+      <div class="f clave"><b>Correo corporativo</b><span>Si es gmail u otro personal, pide el de la empresa</span></div>
+      <div class="f"><b>Comuna de la planta</b><span>"¿En qué comuna está?"</span></div>
+      <div class="f"><b>Qué quieren mover</b><span>En una frase, sin profundizar</span></div>
+    </div>
+  </section>
+
+  <section class="acto">
+    <div class="acto-head"><span class="num">6</span><h2>Lo que corre por detrás</h2><p>Funciones automáticas de Nexor</p></div>
+    <div class="tras">
+      <div class="card"><h4>Contexto al iniciar</h4><p>Pasa el lead al flujo de manipuladores y le carga a María la ficha y los datos del cliente.</p></div>
+      <div class="card"><h4>WhatsApp después de la llamada</h4><p>Si conversaron 45 s o más y no agendó, manda el mensaje de la foto. Si cortó antes, no manda nada.</p></div>
+      <div class="card"><h4>Feedback y PDF de la llamada</h4><p>Resume cada llamada y la deja en el CRM de Neisstech.</p></div>
+      <div class="card"><h4>Avisos al equipo</h4><p>Telegram cuando hay un lead nuevo, una reunión creada o movida, una no asistencia, alguien que pide una persona o no quiere contacto. Además, Zoho recibe el resumen, la reunión y el estado.</p></div>
+    </div>
+  </section>
+
+  <section class="acto">
+    <div class="acto-head"><span class="num">!</span><h2>Pendientes</h2><p>Lo que falta decidir o confirmar</p></div>
+    <div class="pend">
+      <div class="card decidir"><h4>Duración de la reunión</h4><p>María dice "unos 15 minutos", pero en la agenda la reunión dura 60. Hay que alinearlos: 15 o 30.</p></div>
+      <div class="card decidir"><h4>¿Abandonos y Remarketing deberían llamar?</h4><p>Hoy solo escriben por WhatsApp y correo.</p></div>
+      <div class="card"><h4>Plantillas que nombran a Bastián</h4><p>La de después de la llamada y la de retomar. María ya habla de "un ejecutivo"; hay que hacer versiones nuevas y aprobarlas en Meta.</p></div>
+      <div class="card"><h4>Correo corporativo</h4><p>María lo guarda en la ficha y lo suma a la invitación, pero el correo principal del lead en Nexor y Zoho no cambia solo. Falta una función que lo actualice.</p></div>
+      <div class="card"><h4>Cómo llega un lead a Remarketing</h4><p>Por confirmar: no encontré una regla automática que pase los "Sin respuesta" de Prospección a Remarketing.</p></div>
+      <div class="card"><h4>Feriado del 8 de diciembre</h4><p>La agenda muestra horarios ese día. María no los ofrece, pero conviene bloquearlo en el calendario.</p></div>
+    </div>
+  </section>
+
+  <footer>Neisstech · Mapa interno del sistema María Manipuladores · Actualizado el 7 de diciembre de 2026 (versión 10)</footer>
+</div>
+</body>
+</html>
