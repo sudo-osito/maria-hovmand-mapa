@@ -103,6 +103,25 @@ code{font-family:ui-monospace,monospace;font-size:12px;background:var(--line-2);
 .pend .card.decidir{border-left-color:var(--yellow)}
 .pend h4{font-family:var(--display);font-size:14.5px;margin:0 0 4px}
 .pend p{margin:0;font-size:13.5px;color:var(--ink-2)}
+
+/* casos */
+.casos-intro{margin:0 0 14px;color:var(--ink-2);font-size:14px;max-width:900px}
+details.momento{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+details.momento>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 18px}
+details.momento>summary::-webkit-details-marker{display:none}
+details.momento>summary b{font-family:var(--display);font-size:16px}
+details.momento>summary .ms{color:var(--muted);font-size:13px}
+details.momento>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--muted)}
+details.momento[open]>summary::after{content:"−"}
+.ml{font-family:var(--display);font-weight:700;color:#fff;background:var(--blue);border-radius:7px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.casos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 18px 18px}
+.caso{border:1px solid var(--line);border-radius:12px;padding:13px 14px;display:flex;flex-direction:column;gap:7px;background:var(--bg)}
+.caso .ct{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.caso .ct b{font-family:var(--display);font-size:14px;flex:1 1 auto}
+.caso ol{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2)} .caso li{margin:2px 0}
+.caso .rama{font-size:12.5px;color:var(--ink-2);border-left:2px solid var(--blue-mid);padding:2px 0 2px 9px}
+.caso .rama span{font-weight:600;color:var(--ink)}
+@media (max-width:980px){.casos{grid-template-columns:1fr}}
 footer{padding:40px 0 50px;color:var(--muted);font-size:12.5px}
 @media (max-width:980px){.rol,.dos,.resultados,.flujos3,.pend{grid-template-columns:1fr}.guion{grid-template-columns:1fr 1fr}.ficha{grid-template-columns:repeat(3,1fr)}.tras{grid-template-columns:1fr 1fr}.flecha{transform:rotate(90deg);flex-basis:100%;height:26px}.paso{flex-basis:100%}}
 </style>
@@ -113,7 +132,7 @@ footer{padding:40px 0 50px;color:var(--muted);font-size:12.5px}
 <div class="wrap">
   <div class="hero">
     <h1>María · Manipuladores: la película completa</h1>
-    <p>Qué pasa con cada persona que deja sus datos en la campaña de manipuladores, desde el anuncio hasta la reunión con un ejecutivo. Versión 17 del 8 de diciembre de 2026, después del feedback de Bastián: María pasa a ser la intermediaria que agenda.</p>
+    <p>Qué pasa con cada persona que deja sus datos en la campaña de manipuladores, desde el anuncio hasta la reunión con un ejecutivo, con todos los casos posibles. Versión del 9 de diciembre de 2026: un solo dueño para cada mensaje, el lead se queda con María hasta la reunión y cada salida tiene su camino.</p>
     <div class="leyenda">
       <span><i class="dot d-meta"></i>Meta / landing</span>
       <span><i class="dot d-maria"></i>Lo que hace María</span>
@@ -180,7 +199,7 @@ footer{padding:40px 0 50px;color:var(--muted);font-size:12.5px}
   </section>
 
   <section class="acto">
-    <div class="acto-head"><span class="num">2</span><h2>La llamada</h2><p>Prospección llama altiro, lunes a viernes de 9:00 a 17:00; si no contesta, 1 llamada al día por una semana</p></div>
+    <div class="acto-head"><span class="num">2</span><h2>La llamada</h2><p>Formulario: llamada al tiro a cualquier hora. El resto, de lunes a viernes de 9:00 a 17:00</p></div>
     <div class="guion">
       <div class="g"><span class="n">PASO 1</span><b>Confirmar con quién habla</b><div class="espera">Espera hasta 3 s a que contesten</div><div class="dice" style="margin-top:8px">Hola, ¿hablo con Juan Pérez?</div><div class="regla">Con nombre y apellido; después solo el nombre. Si contesta otra persona, se maneja con ella: ¿con quién hablo?, ¿trabajas en la empresa?, ¿qué cargo tienes? y ¿lo quieres ver tú o me pasas el número correcto? Si lo ve él, sigue con él a la reunión; si es un número equivocado, se disculpa y no vuelve a contactar.</div></div>
       <div class="g"><span class="n">PASO 2</span><b>Presentarse y el motivo</b><div class="dice">Mira, te habla María, de Neisstech. Te llamaba porque nos dejaste tus datos en una publicación de manipuladores de bobinas. ¿Te acuerdas?</div><div class="espera">Espera la respuesta</div><div class="regla">Si no se acuerda: "Ya, son unos equipos para mover bobinas y otras cargas sin cargar el peso."</div></div>
@@ -199,53 +218,189 @@ footer{padding:40px 0 50px;color:var(--muted);font-size:12.5px}
     </div>
   </section>
 
-  <section class="acto">
-    <div class="acto-head"><span class="num">3</span><h2>Qué pasa después, según cómo terminó</h2><p>Cada salida tiene su camino automático</p></div>
-    <div class="resultados">
-      <div class="res ganada">
-        <div class="t">Agendó la reunión <span class="badge b-ok">objetivo</span></div>
-        <ol>
-          <li>Queda en el calendario (Google Meet).</li>
-          <li>Estado "Reunión agendada" y, 5 minutos después, pasa a Pre-reunión (recordatorios).</li>
-          <li>Aviso por Telegram y registro en Zoho.</li>
-          <li>Reunión con uno de nuestros ejecutivos.</li>
-        </ol>
+  <section class="acto" id="casos">
+    <div class="acto-head"><span class="num">3</span><h2>Todos los casos, camino por camino</h2><p>Cada situación posible, qué pasa, quién lo hace y qué mensaje sale</p></div>
+    <p class="casos-intro">Toca cada momento para abrirlo. Las ramas de adentro son los casos especiales de cada camino. <b>Listo</b> = configurado y funcionando en Nexor; <b>espera a Meta</b> = la plantilla está enviada y sale apenas Meta la apruebe; <b>espera a Joaquín</b> = el cambio está hecho en el servidor de reuniones y falta que Joaquín lo publique.</p>
+    <details class="momento" open><summary><span class="ml">A</span><b>Cómo entra</b><span class="ms">Las cuatro puertas de entrada y qué pasa en el primer minuto · 4 casos</span></summary>
+      <div class="casos">
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Envía el formulario</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Entra a María Hovmand · Prospección con sus datos y la ficha de la campaña.</li><li>María lo llama al tiro, a cualquier hora y cualquier día (es el único caso fuera de horario).</li></ol>
+          <div class="dice">Hola, ¿hablo con Juan Pérez?</div>
+          <div class="rama"><span>↳ Escribió por WhatsApp en los 3 minutos después de enviar</span> No se le llama: sigue la conversación por WhatsApp y no se le saluda dos veces. </div>
+          <div class="rama"><span>↳ Ya existía en Nexor (mismo correo o teléfono)</span> No se duplica: se marca como duplicado y sigue el lead que ya existía. </div>
+          <div class="rama"><span>↳ Ya tiene una reunión agendada</span> No se le llama: María solo lo acompaña hasta la reunión. </div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Deja el formulario a medias, con teléfono</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Primero se le escribe por WhatsApp, altiro.</li><li>Si no contesta en 3 horas, María lo llama (lunes a viernes, 9:00 a 17:00).</li><li>Si contesta el WhatsApp, sigue la conversación por ahí y no se le llama, salvo que lo pida.</li></ol>
+          <div class="wa">Hola Max, soy María de Neisstech, ¿cómo estás?</div>
+          <div class="rama"><span>↳ Sin nombre</span> Se saluda sin nombre ("Hola qué tal"), nunca "Cliente" ni "Desconocido". </div>
+          <div class="rama"><span>↳ Después sí envía el formulario</span> Sale de Abandonos y recibe la llamada inmediata como cualquier formulario (arreglado hoy). </div>
+          <div class="rama"><span>↳ Solo dejó el correo</span> Le llega un correo corto de María con el link de la página. Si responde, María sigue por correo. </div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Escribe directo por WhatsApp</b><span class="badge b-ok">listo</span></div>
+          <ol><li>María Recepción le pregunta qué necesita.</li><li>Si es de manipuladores, pasa a María Hovmand sin que se note (arreglado hoy: antes caía en la María general, con el prompt antiguo).</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Envía el formulario pero no tiene WhatsApp</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Las llamadas siguen igual; los pasos de WhatsApp se saltan solos.</li></ol>
+        </div>
       </div>
-      <div class="res">
-        <div class="t">No contestó <span class="badge b-blue">reintenta</span></div>
-        <div class="wa">Hola Max, soy María de Neisstech, por los manipuladores que consultaste. ¿Te llamo más tarde o prefieres que sigamos por aquí?</div>
-        <ol><li>Sigue la cadencia hasta 5 días hábiles: en cada bloque, 1 llamada, 1 WhatsApp y 1 correo.</li></ol>
+    </details>
+    <details class="momento" open><summary><span class="ml">B</span><b>La primera llamada</b><span class="ms">Cada forma en que puede terminar · 10 casos</span></summary>
+      <div class="casos">
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Contesta y agenda</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Confirma con quién habla, el motivo, primera vez o ya conocía, la reunión con un horario real, los datos que faltan y cierra.</li><li>Le llega la invitación al correo y un WhatsApp de confirmación.</li><li>Se queda con María hasta la reunión.</li></ol>
+          <div class="wa">Hola Juan, quedó agendada tu reunión con Neisstech para el jueves, 10 de diciembre a las 09:00. Te llegó la invitación a tu correo. Si necesitas cambiarla, responde este mensaje.</div>
+          <div class="rama"><span>↳ No tiene correo de empresa o es personal</span> María lo pide y lo guarda; la invitación sale a ese correo. </div>
+          <div class="rama"><span>↳ Ya tenía reunión</span> María no crea otra: le recuerda la que tiene. </div>
+          <div class="rama"><span>↳ La agenda falla</span> Dice "te confirmamos hoy mismo" y pasa a Necesita una persona con el día y la hora. </div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Contesta otra persona</b><span class="badge b-ok">listo</span></div>
+          <ol><li>María le pregunta quién es y su cargo, si lo quiere ver él o si le pasa el número correcto.</li><li>Si lo quiere ver, sigue con él. Si da otro número, queda anotado para el equipo. Si es número equivocado, se despide y no se le contacta más.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>"Ahora no puedo" o "llámame el jueves"</b><span class="badge b-ok">listo</span></div>
+          <ol><li>María pregunta a qué hora y lo llama a esa hora, aunque sea en semanas o meses (antes se perdía a los 10 días; ahora espera hasta 5 meses).</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>"Escríbeme por WhatsApp"</b><span class="badge b-warn">espera a Meta</span></div>
+          <ol><li>Le llega un WhatsApp y sigue la conversación por ahí, sin llamadas.</li><li>Si no contesta en 7 días, pasa a Remarketing.</li></ol>
+          <div class="wa">Hola Juan, soy María de Neisstech. Como quedamos en la llamada, te escribo por aquí por los manipuladores. ¿Te parece si vemos un horario para la reunión con el ejecutivo?</div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Conversa pero no agenda</b><span class="badge b-ok">listo</span></div>
+          <ol><li>A las 24 horas sin respuesta, María lo retoma por WhatsApp desde lo último que se habló (hasta 3 veces).</li><li>Si en 7 días no avanza, pasa a Remarketing.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>"No me interesa"</b><span class="badge b-ok">listo</span></div>
+          <ol><li>María pregunta qué lo había hecho dejar sus datos y propone verlo más adelante: nunca suelta la reunión a la primera.</li><li>Si dice que no dos veces: solo 2 WhatsApp suaves, uno por semana, sin llamadas.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Pide hablar con una persona</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Pasa a Necesita una persona con el motivo y llega el aviso por Telegram para que un ejecutivo lo llame hoy.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>No califica (muy chico o fuera de Chile)</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Se cierra con el motivo anotado, con respeto.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>"No me llamen más"</b><span class="badge b-ok">listo</span></div>
+          <ol><li>No contactar: nadie le escribe ni le llama nunca más.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Se corta la llamada a mitad</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Queda en conversación: lo retoma María por WhatsApp a las 24 horas.</li></ol>
+        </div>
       </div>
-      <div class="res">
-        <div class="t">Conversó, pero no agendó <span class="badge b-blue">retoma</span></div>
-        <div class="regla">No se manda ningún WhatsApp apenas corta. Si la llamada se corta a medias, le llega el mismo mensaje neutro: "Hola Max, soy María de Neisstech, por los manipuladores que consultaste. ¿Te llamo más tarde o prefieres que sigamos por aquí?"</div>
-        <ol><li>A las 24 h sin respuesta, María retoma con algo nuevo.</li><li>A los 7 días sin avance pasa a "Sin respuesta".</li></ol>
+    </details>
+    <details class="momento"><summary><span class="ml">C</span><b>Si no contesta</b><span class="ms">La semana de llamadas · 3 casos</span></summary>
+      <div class="casos">
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>No contesta la primera llamada</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Le llega UN WhatsApp corto.</li><li>Una hora después, segunda llamada.</li></ol>
+          <div class="wa">Hola Max, soy María de Neisstech, por los manipuladores que consultaste. ¿Te llamo más tarde o prefieres que sigamos por aquí?</div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Sigue sin contestar</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Una llamada por día hábil durante una semana, cada día a otra hora (15, 11, 16, 10, 14, 12 y 9 h).</li><li>Si escribe por WhatsApp en cualquier momento, las llamadas se cortan y sigue la conversación.</li><li>Nunca sábados, domingos ni feriados; nunca dos llamadas en menos de 5 minutos; máximo 10 llamadas en total.</li></ol>
+          <div class="rama"><span>↳ El número falla siempre</span> A la tercera llamada fallida pasa a Necesita una persona para revisar el teléfono (antes quedaba reintentando para siempre). </div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Terminó la semana sin respuesta</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Al día hábil siguiente a las 10:00 pasa a Remarketing.</li></ol>
+        </div>
       </div>
-      <div class="res">
-        <div class="t">"Llámame más tarde" <span class="badge b-blue">programada</span></div>
-        <ol><li>Guarda el día y la hora, y la llama a esa hora.</li><li>Queda abierta hasta 10 días.</li></ol>
+    </details>
+    <details class="momento"><summary><span class="ml">D</span><b>Remarketing</b><span class="ms">Mensajes distintos, espaciados, sin llamadas · 5 casos</span></summary>
+      <div class="casos">
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Día 0 · WhatsApp con algo nuevo</b><span class="badge b-warn">espera a Meta</span></div>
+          <ol><li>Un solo dueño: Nexor ya no manda nada por su cuenta en este flujo.</li></ol>
+          <div class="wa">Hola Juan, soy María de Neisstech, por los manipuladores de carga. Te cuento algo corto: no son solo para bobinas, también hay para tambores, sacos y cajas. ¿Qué es lo que más mueven ustedes?</div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Día 3 hábil · Correo</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Asunto: Lo de los manipuladores. Link a la página con fotos y videos y la reunión cortita.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Día 6 hábil · WhatsApp</b><span class="badge b-warn">espera a Meta</span></div>
+          <div class="wa">Hola Juan, te escribe María de Neisstech. Si ahora no es buen momento para ver lo de los manipuladores, no hay problema. ¿Te parece si lo vemos más adelante? Dime un mes y te escribo ahí.</div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Día 10 hábil · WhatsApp de cierre</b><span class="badge b-warn">espera a Meta</span></div>
+          <ol><li>Después queda en Sin respuesta (la retoma Sofía más adelante).</li></ol>
+          <div class="wa">Hola Juan, María de Neisstech otra vez. Por ahora no te escribo más por los manipuladores. Si más adelante lo quieren ver, me escribes por aquí y lo coordinamos altiro.</div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Responde en cualquier momento</b><span class="badge b-ok">listo</span></div>
+          <ol><li>La secuencia se corta y María conversa desde lo que dijo. Si pide que lo llamen, vuelve la semana de llamadas.</li></ol>
+        </div>
       </div>
-      <div class="res">
-        <div class="t">Pide hablar con una persona <span class="badge b-yel">equipo</span></div>
-        <ol><li>Estado "Necesita a Bastián", con el motivo.</li><li>Aviso por Telegram para que un ejecutivo lo llame hoy.</li></ol>
+    </details>
+    <details class="momento"><summary><span class="ml">E</span><b>Entre agendar y la reunión</b><span class="ms">El lead se queda con María Hovmand (ya no pasa al flujo general antiguo) · 8 casos</span></summary>
+      <div class="casos">
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Apenas se agenda</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Invitación al correo + WhatsApp de confirmación (sin nombres de nadie del equipo).</li><li>Queda listo su link para reagendar con un toque.</li></ol>
+          <div class="rama"><span>↳ Catálogos de remarketing</span> Ya no salen al agendar. <span class="badge b-warn">espera a Joaquín</span></div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>El día hábil anterior · ¿Te sigue acomodando?</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Entre 10:00 y 17:00, con el día dicho bien ("mañana", "el lunes 15").</li><li>No sale si agendó hace menos de 3 horas ni si él mismo la movió con el link.</li></ol>
+          <div class="wa">Hola Juan, te escribo por la reunión de mañana a las 09:00 por los manipuladores. ¿Te sigue acomodando? Si prefieres cambiarla, aquí eliges otro horario con un toque: [link] y queda listo.</div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Responde "sí"</b><span class="badge b-ok">listo</span></div>
+          <ol><li>"Buena, ahí nos vemos." Nada más.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Quiere cambiar la hora</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Toca el link, ve los horarios libres y elige uno: la reunión se mueve sola en el calendario y en Nexor.</li><li>O se lo pide a María por WhatsApp y ella la mueve.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Quiere cancelar</b><span class="badge b-ok">listo</span></div>
+          <ol><li>María pregunta qué pasó y ofrece moverla. Si insiste, la cancela y pregunta para cuándo podría tener un rato.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Cancela desde el calendario sin decir nada</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Dentro de 30 minutos se detecta y María lo llama para entender qué pasó y dejar otra fecha (arreglado hoy).</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>El mismo día</b><span class="badge b-ok">listo</span></div>
+          <ol><li>En la mañana: buenos días con el link de la reunión. 5 minutos antes: el aviso de que empieza.</li></ol>
+          <div class="wa">Buenos días, Juan. Te recuerdo que hoy a las 09:00 tenemos nuestra reunión. Puedes entrar desde aquí: [link]. Cualquier consulta, me avisas por este medio.</div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Manda fotos o pregunta precio antes de la reunión</b><span class="badge b-ok">listo</span></div>
+          <ol><li>"Se lo paso al ejecutivo para que llegue con eso visto." / "Eso lo ve el ejecutivo contigo en la reunión."</li></ol>
+        </div>
       </div>
-      <div class="res">
-        <div class="t">No le interesa / no contactar <span class="badge b-off">se detiene</span></div>
-        <ol><li>"No interesado": solo 2 mensajes suaves por WhatsApp, uno cada 7 días, sin llamadas.</li><li>"No contactar": no se le escribe nunca más.</li></ol>
+    </details>
+    <details class="momento"><summary><span class="ml">F</span><b>La reunión</b><span class="ms">Lo que pasa a la hora · 2 casos</span></summary>
+      <div class="casos">
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>No entra</b><span class="badge b-warn">espera a Joaquín</span></div>
+          <ol><li>A los 3 y 8 minutos: "ya estamos dentro" con el link.</li><li>Si no entra, se marca el no-show y María lo llama en 10 minutos para saber qué pasó y reagendar.</li><li>Si no contesta, vuelve la semana de llamadas.</li></ol>
+          <div class="wa">Hola Juan, ¿cómo estás? Ya estamos dentro de la reunión y te esperamos. Te dejo nuevamente el enlace por si lo necesitas: [link]. Quedamos atentos.</div>
+          <div class="rama"><span>↳ Llega tarde</span> Se anula la llamada de María. <span class="badge b-warn">espera a Joaquín</span></div>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-persona"></i><b>La reunión ocurre</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Queda grabada y resumida; el equipo aprueba y decide el camino (cotizar, visita, más adelante). Desde aquí sigue Claudio.</li></ol>
+        </div>
       </div>
-    </div>
+    </details>
+    <details class="momento"><summary><span class="ml">G</span><b>En cualquier momento</b><span class="ms">Reglas que mandan siempre · 7 casos</span></summary>
+      <div class="casos">
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Pide no ser contactado</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Ninguna llamada, WhatsApp ni correo más, de ningún flujo.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Lo toma una persona del equipo</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Ningún agente le escribe ni le llama hasta que lo muevan.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Pregunta si es robot</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Nunca lo niega: es la asistente virtual del equipo comercial y ofrece un ejecutivo.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Pregunta por otro producto</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Lo anota para el ejecutivo; no lo vende ella.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Se molesta o insulta</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Sin defenderse: se disculpa y, si quiere cortar, no le escribe más.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-auto"></i><b>Feriados y fines de semana</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Nadie llama ni escribe, salvo la llamada inmediata del formulario.</li></ol>
+        </div>
+        <div class="caso"><div class="ct"><i class="dot d-maria"></i><b>Nombres del equipo y duración de la reunión</b><span class="badge b-ok">listo</span></div>
+          <ol><li>Nunca nombra a Bastián ni a César, nunca dice cuánto dura: "una reunión cortita con uno de nuestros ejecutivos".</li></ol>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="acto">
-    <div class="acto-head"><span class="num">4</span><h2>Los tres flujos de María Manipuladores</h2><p>Mismo guion; cambian el motivo y los canales</p></div>
+    <div class="acto-head"><span class="num">4</span><h2>Los tres flujos de María Manipuladores</h2><p>Mismo guion y la misma María; cambian el motivo y cómo se llega</p></div>
     <div class="flujos3">
       <div class="card fl"><h4>Prospección</h4><div class="sub">Envió el formulario · <code>40865267</code></div>
-        <dl><dt>Contacto</dt><dd>Llamada inmediata</dd><dt>Canales</dt><dd>Llamada, WhatsApp y correo</dd><dt>Duración</dt><dd>Hasta 5 días hábiles</dd><dt>Motivo</dt><dd>"Nos dejaste tus datos en una publicación de manipuladores de bobinas"</dd></dl></div>
+        <dl><dt>Contacto</dt><dd>Llamada al tiro, a cualquier hora</dd><dt>Si no contesta</dt><dd>1 WhatsApp, 2.ª llamada a la hora y 1 llamada por día hábil durante una semana</dd><dt>Después</dt><dd>Remarketing</dd><dt>Motivo</dt><dd>"Nos dejaste tus datos en una publicación de manipuladores de bobinas"</dd></dl></div>
       <div class="card fl"><h4>Abandonos</h4><div class="sub">Dejó el formulario a medias · <code>9fead8f2</code></div>
-        <dl><dt>Contacto</dt><dd>WhatsApp primero</dd><dt>Canales</dt><dd>WhatsApp y correo (hoy no llama)</dd><dt>Duración</dt><dd>Hasta 5 días hábiles</dd><dt>Motivo</dt><dd>"Estuviste viendo nuestra publicación de manipuladores". Nunca dice que dejó el formulario a medias.</dd></dl></div>
-      <div class="card fl"><h4>Remarketing</h4><div class="sub">Pidió info y no avanzó · <code>f1f364e1</code></div>
-        <dl><dt>Contacto</dt><dd>WhatsApp</dd><dt>Canales</dt><dd>WhatsApp y correo (hoy no llama)</dd><dt>Duración</dt><dd>Hasta 3 días hábiles</dd><dt>Motivo</dt><dd>"Conversamos hace unos días por los manipuladores". Cada intento es distinto y apunta a la reunión.</dd></dl></div>
+        <dl><dt>Contacto</dt><dd>WhatsApp primero; llamada a las 3 horas si no contesta</dd><dt>Si no contesta</dt><dd>La misma semana de llamadas</dd><dt>Después</dt><dd>Remarketing</dd><dt>Motivo</dt><dd>"Estuviste viendo nuestra publicación de manipuladores". Nunca dice que dejó el formulario a medias</dd></dl></div>
+      <div class="card fl"><h4>Remarketing</h4><div class="sub">Nunca contestó o no avanzó · <code>f1f364e1</code></div>
+        <dl><dt>Contacto</dt><dd>3 WhatsApp distintos y 1 correo en dos semanas</dd><dt>Llamadas</dt><dd>Solo si las pide</dd><dt>Después</dt><dd>Sin respuesta (Sofía, más adelante)</dd><dt>Motivo</dt><dd>Algo nuevo en cada mensaje; nunca el mismo dos veces</dd></dl></div>
     </div>
+    <p class="casos-intro" style="margin-top:14px">Los tres solo responden por su cuenta cuando el lead escribe: cada mensaje automático tiene un solo dueño (las funciones de María), así nunca llegan dos mensajes parecidos. Después de agendar, el lead se queda en su flujo con María hasta la reunión.</p>
   </section>
 
   <section class="acto">
@@ -254,34 +409,36 @@ footer{padding:40px 0 50px;color:var(--muted);font-size:12.5px}
       <div class="f"><b>Nombre</b><span>Del formulario</span></div>
       <div class="f"><b>Empresa</b><span>Del formulario; la pregunta si falta</span></div>
       <div class="f"><b>Cargo</b><span>Lo confirma o lo pregunta si falta</span></div>
-      <div class="f clave"><b>Correo corporativo</b><span>Si es gmail u otro personal, pide el de la empresa</span></div>
-      <div class="f"><b>Comuna de la planta</b><span>"¿En qué comuna está?"</span></div>
+      <div class="f clave"><b>Correo corporativo</b><span>Si falta o es personal, pide el de la empresa: queda como correo del lead</span></div>
+      <div class="f"><b>Comuna</b><span>"¿En qué comuna están?"</span></div>
       <div class="f"><b>Qué quieren mover</b><span>En una frase, sin profundizar</span></div>
     </div>
   </section>
 
   <section class="acto">
-    <div class="acto-head"><span class="num">6</span><h2>Lo que corre por detrás</h2><p>Funciones automáticas de Nexor</p></div>
+    <div class="acto-head"><span class="num">6</span><h2>Lo que corre por detrás</h2><p>Quién manda cada cosa</p></div>
     <div class="tras">
-      <div class="card"><h4>Contexto al iniciar</h4><p>Pasa el lead al flujo de manipuladores y le carga a María la ficha y los datos del cliente.</p></div>
-      <div class="card"><h4>WhatsApp después de la llamada</h4><p>Si conversaron 45 s o más y no agendó, manda el mensaje de la foto. Si cortó antes, no manda nada.</p></div>
-      <div class="card"><h4>Feedback y PDF de la llamada</h4><p>Resume cada llamada y la deja en el CRM de Neisstech.</p></div>
-      <div class="card"><h4>Avisos al equipo</h4><p>Telegram cuando hay un lead nuevo, una reunión creada o movida, una no asistencia, alguien que pide una persona o no quiere contacto. Además, Zoho recibe el resumen, la reunión y el estado.</p></div>
+      <div class="card"><h4>Formulario a llamada</h4><p>Cada minuto: el que envía el formulario recibe la llamada al tiro. Un abandono que después envía el formulario también.</p></div>
+      <div class="card"><h4>Abandonos</h4><p>Crea el lead, le escribe primero y programa la llamada a las 3 horas.</p></div>
+      <div class="card"><h4>Llamadas y Remarketing</h4><p>La semana de llamadas a distinta hora y la secuencia de Remarketing. Corta todo si el lead escribe o agenda.</p></div>
+      <div class="card"><h4>Contexto</h4><p>Le carga a María la ficha y los datos del cliente, sin borrar la situación (no llegó, canceló).</p></div>
+      <div class="card"><h4>Correo de la empresa</h4><p>El correo corporativo que da el lead queda como su correo principal, para que la invitación llegue ahí.</p></div>
+      <div class="card"><h4>Antes de la reunión</h4><p>Link para reagendar con un toque, aviso del día hábil anterior y, si cancela, la llamada de María.</p></div>
+      <div class="card"><h4>No llegó</h4><p>María lo llama en 10 minutos para reagendar.</p></div>
+      <div class="card"><h4>Avisos al equipo</h4><p>Telegram cuando hay un lead nuevo, una reunión creada o movida, un no-show o alguien que pide una persona. Zoho recibe el resumen y el estado.</p></div>
     </div>
   </section>
 
   <section class="acto">
-    <div class="acto-head"><span class="num">!</span><h2>Pendientes</h2><p>Lo que falta decidir o confirmar</p></div>
+    <div class="acto-head"><span class="num">!</span><h2>Pendientes</h2><p>Lo que falta para que todo quede encendido</p></div>
     <div class="pend">
-      <div class="card decidir"><h4>¿Abandonos y Remarketing deberían llamar?</h4><p>Hoy solo escriben por WhatsApp y correo.</p></div>
-      
-      <div class="card"><h4>Correo corporativo</h4><p>María lo guarda en la ficha y lo suma a la invitación, pero el correo principal del lead en Nexor y Zoho no cambia solo. Falta una función que lo actualice.</p></div>
-      <div class="card"><h4>Cómo llega un lead a Remarketing</h4><p>Por confirmar: no encontré una regla automática que pase los "Sin respuesta" de Prospección a Remarketing.</p></div>
-      <div class="card"><h4>Feriado del 8 de diciembre</h4><p>La agenda muestra horarios ese día. María no los ofrece, pero conviene bloquearlo en el calendario.</p></div>
+      <div class="card"><h4>Aprobación de Meta (4 plantillas)</h4><p>Los 3 WhatsApp de Remarketing y el de "como quedamos, te escribo por aquí". Enviados el 9-dic; mientras tanto esos pasos esperan solos y no se mandan otros en su lugar.</p></div>
+      <div class="card"><h4>Joaquín: publicar el cambio del servidor de reuniones</h4><p>PR #290: sin catálogos al agendar, y el no-show se marca en Nexor para que María llame (hoy pasa a Humano).</p></div>
+      <div class="card decidir"><h4>Probar cada caso</h4><p>En Test María hay un botón por caso: formulario, abandono, días siguientes, remarketing, canceló y no llegó.</p></div>
     </div>
   </section>
 
-  <footer>Neisstech · Mapa interno del sistema María Manipuladores · Actualizado el 7 de diciembre de 2026 (versión 11)</footer>
+  <footer>Neisstech · Mapa interno del sistema María Manipuladores · Actualizado el 9 de diciembre de 2026 (versión 12)</footer>
 </div>
 </body>
 </html>
